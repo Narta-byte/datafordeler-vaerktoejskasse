@@ -6,8 +6,8 @@ test('the build accepts the GitHub Pages project path and defaults to the root',
   try {
     vi.stubEnv('PAGES_BASE_PATH', undefined);
     expect(config(context).base).toBe('/');
-    vi.stubEnv('PAGES_BASE_PATH', '/datafordeler-vaerktoejskassen/');
-    expect(config(context).base).toBe('/datafordeler-vaerktoejskassen/');
+    vi.stubEnv('PAGES_BASE_PATH', '/datafordeler-vaerktoejskasse/');
+    expect(config(context).base).toBe('/datafordeler-vaerktoejskasse/');
   } finally {
     vi.unstubAllEnvs();
   }

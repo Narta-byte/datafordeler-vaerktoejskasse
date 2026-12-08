@@ -15,11 +15,11 @@ test('the production build loads at its GitHub Pages path', async ({ page }) => 
 
   const response = await page.goto('./');
   expect(response?.status()).toBe(200);
-  await expect(page).toHaveURL(/\/datafordeler-vaerktoejskassen\/$/);
-  await expect(page).toHaveTitle(/datafordeler-værktøjskassen/i);
+  await expect(page).toHaveURL(/\/datafordeler-vaerktoejskasse\/$/);
+  await expect(page).toHaveTitle(/datafordeler-værktøjskasse/i);
   await expect(page.getByRole('main')).toBeVisible();
   await expect(page.locator('link[rel="stylesheet"]')).toHaveAttribute(
-    'href', /^\/datafordeler-vaerktoejskassen\/assets\//,
+    'href', /^\/datafordeler-vaerktoejskasse\/assets\//,
   );
   expect(failures).toEqual([]);
 });

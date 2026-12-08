@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 const port = 4187;
-const path = '/datafordeler-vaerktoejskassen/';
+const path = '/datafordeler-vaerktoejskasse/';
 const baseURL = `http://127.0.0.1:${port}${path}`;
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
 
