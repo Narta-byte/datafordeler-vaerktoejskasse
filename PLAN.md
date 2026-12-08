@@ -33,7 +33,7 @@ Deploy the verified static build to GitHub Pages. Publish a GitHub Release with 
 - The starter runs Vitest unit tests and a Playwright smoke test against the production build at the Pages project path.
 - Add unit tests for nested selections, schema validation, GET encoding, invalid JSON, and restoring a shared draft. Cover a key entered for live use and verify that neither copied link includes it.
 - Add browser tests that select a register, insert a nested field, generate a URL, and reopen a shared draft. Catch failed local asset requests and browser errors. Use the downloaded public schema snapshots or small test fixtures instead of issuing live queries in CI.
-- Before the first public release, verify one authenticated GET with an authorized key at the deployed site. Record the observed result with the key removed.
+- During first-release verification, exercise one authenticated GET from the deployed site once an authorized test key is available. Record the result without the key.
 
 ## Development workflow
 

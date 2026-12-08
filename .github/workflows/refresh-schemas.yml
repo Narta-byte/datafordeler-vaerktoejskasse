@@ -1,0 +1,32 @@
+name: Refresh Datafordeler schemas
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install schema validator
+        run: npm ci --omit=dev --ignore-scripts --no-audit
+      - name: Download and validate public schemas
+        run: npm run schemas:refresh
+      - name: Save schema snapshot
+        uses: actions/upload-artifact@v7
+        with:
+          name: datafordeler-schemas
+          path: public/schemas/
+          if-no-files-found: error
+          overwrite: true

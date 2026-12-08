@@ -15,6 +15,12 @@ npm test
 
 `npm test` runs the Vitest unit suite and starts a short-lived production preview at the GitHub Pages project path for Chromium. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use an existing compatible Chromium binary. Run `npm run dev` for interactive development.
 
+## Public schemas
+
+Run `npm run schemas:refresh` to populate `public/schemas/` from the official DAR and BBR downloads. The inputs are listed in [schemas/sources.json](schemas/sources.json). The generated `index.json` lists each schema's filename, official service endpoint, documented version, and SHA-256 digest. Generated snapshots belong with the build or release artifact.
+
+On GitHub, [Refresh Datafordeler schemas](.github/workflows/refresh-schemas.yml) supports a manual run and calls from a release workflow. The calling build job should wait for refresh and download the `datafordeler-schemas` artifact into `public/schemas/`. The schema downloads require no Datafordeler credentials. [DAR schema documentation](https://datafordeler.dk/dataoversigt/danmarks-adresseregister-dar/dar-graphql-skema/) · [BBR schema documentation](https://datafordeler.dk/dataoversigt/bygnings-og-boligregistret-bbr/bbr-graphql-skema/)
+
 ## Superpowers
 
 Use the Pi coding agent with the official Superpowers package available. Install the pinned upstream release for this project.
