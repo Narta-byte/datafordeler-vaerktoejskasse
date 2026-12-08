@@ -1,6 +1,6 @@
 # Prompt for Qwen
 
-Work in `/mnt/helosan/ai/strata/workspace/datafordeler-vaerktoejskassen`. Build **datafordeler-værktøjskassen** from the clean starter here. Read `AGENTS.md`, `PLAN.md`, and `README.md`. Run the starter checks and `npm run schemas:refresh` to see the catalog your implementation will use.
+Work from the root of your assigned checkout. Build **datafordeler-værktøjskassen** from the clean starter here. Read `AGENTS.md`, `PLAN.md`, and `README.md`. Run the starter checks and `npm run schemas:refresh` to see the catalog your implementation will use.
 
 Use Superpowers. Check that its skills are available in your Pi session. Start with brainstorming to confirm the short design and acceptance criteria with me, then use writing-plans for small, independently testable changes. Execute the approved plan, use test-driven development for link generation and restoration, and request a fresh review of the diff. Follow verification-before-completion and report the evidence with the result.
 

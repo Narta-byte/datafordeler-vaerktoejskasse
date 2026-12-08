@@ -30,3 +30,7 @@ pi install --local git:github.com/obra/superpowers@v7.0.2
 ```
 
 Open the repo in a fresh Qwen session and send the contents of [QWEN-PROMPT.md](QWEN-PROMPT.md). For Pi Pocket, supply the relevant Superpowers skills through its supported skill mechanism. Its extension loader is separate from the Pi CLI package loader. [Superpowers for Pi](https://github.com/obra/superpowers/tree/v7.0.2#pi)
+
+## Starter on GitHub Pages
+
+In the repo's Pages settings, choose GitHub Actions as the publishing source. Run **Starter checks and Pages** on `main` to deploy the initial shell. The same workflow verifies pull requests and pushes to `main`. The versioned release workflow in [the plan](PLAN.md#release-workflow) is the application's publication path.

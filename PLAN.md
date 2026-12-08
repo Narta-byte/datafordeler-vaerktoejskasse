@@ -38,3 +38,15 @@ Deploy the verified static build to GitHub Pages. Publish a GitHub Release with 
 ## Development workflow
 
 Use Superpowers for requirements review, planning, test-driven implementation, systematic debugging, and verification. Start each approved piece of work from a clean branch or worktree. A fresh review pass should check the original requirement, the diff, and the tests before the work is merged. Prepare the GitHub issue backlog after the scope and release flow have been approved.
+
+## Gates for agent work
+
+| Pass | Evidence required to advance |
+|---|---|
+| Plan | The issue names one observable behavior, the files or area in scope, and how to verify it. Resolve decisions that change the product before opening a worktree. |
+| Implement | A behavioral change has a test that fails before the fix and passes after it. The diff stays within the approved issue. |
+| Verify | Type checking, unit tests, and Chromium tests pass for the exact proposed commit. An edited UI flow is exercised on the built Pages path. A changed link flow must prove that a share link restores state and omits the visitor's key. |
+| Review | A fresh reviewer compares the issue, diff, and test evidence. Resolve blocking findings and rerun checks on the final commit. |
+| Release | The release consumes its own validated DAR and BBR snapshots. After deployment, the Pages URL returns HTTP 200 with the expected title and a loadable asset. The agent-access smoke test records what Qwen's own tools can retrieve. |
+
+If two repair attempts fail or the same failure recurs with the same diff, report the exact failing check and leave the issue blocked. Record the test result in the PR and continue with the next ready issue.
