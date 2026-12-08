@@ -22,7 +22,7 @@ The toolbox is a static GitHub Pages site. Its first tool is an Altair-style Gra
 
 - Keep the toolbox around the Vite and TypeScript starter. Separate schema browsing and query editing from the functions that validate operations, encode GET URLs, and restore share links. Keep register-specific information in the catalog.
 - Load SDL through a relative URL under `import.meta.env.BASE_URL`. Deploy the GitHub Pages project at `/datafordeler-vaerktoejskasse/`.
-- The schema source manifest defines the public exports and their service versions. The reusable refresh workflow downloads and validates the sources. The resulting catalog records each download URL, documented version, endpoint, and SHA-256 digest.
+- The reusable refresh workflow discovers the public GraphQL exports from Datafordeler's catalogue and validates each source. The resulting catalog records each download URL, documented schema version, service endpoint and version, and SHA-256 digest.
 
 ## Release workflow
 
@@ -51,6 +51,6 @@ Use Superpowers for requirements review, planning, test-driven implementation, s
 | Implement | A behavioral change has a test that fails before the fix and passes after it. The diff stays within the approved issue. |
 | Verify | All type checks, unit tests, and Chromium tests pass on the final proposed commit. GitHub requires the **Typecheck and browser tests** check before merging to `main`. A changed UI flow is exercised at the built Pages path. A changed link flow must prove that a share link restores state and omits the visitor's key. |
 | Review | A fresh reviewer compares the issue, diff, and test evidence. Resolve blocking findings and rerun checks on the final commit. |
-| Release | The release consumes its own validated DAR and BBR snapshots. After deployment, the Pages URL returns HTTP 200 with the expected title and a loadable asset. The agent-access smoke test records what Qwen's own tools can retrieve. |
+| Release | The release consumes its own validated public schema catalog and snapshots. After deployment, the Pages URL returns HTTP 200 with the expected title and a loadable asset. The agent-access smoke test records what Qwen's own tools can retrieve. |
 
 If two repair attempts fail or the same failure recurs with the same diff, report the exact failing check and leave the issue blocked. Record the test result in the PR and continue with the next ready issue.
