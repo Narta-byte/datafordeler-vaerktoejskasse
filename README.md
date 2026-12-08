@@ -1,6 +1,8 @@
 # datafordeler-værktøjskassen
 
-This is the clean starter for the toolbox. [PLAN.md](PLAN.md) defines the first tool and release. [QWEN-PROMPT.md](QWEN-PROMPT.md) is the implementation handoff.
+A public toolbox for people who work with Denmark’s Datafordeler services. It brings practical tasks into a browser, from finding the right endpoint or schema to building and sharing requests. Each utility has a specific job and uses official documentation as its source.
+
+**First milestone** builds an Altair-style GraphQL hyperlink builder. Later tools can cover other common tasks, such as finding service endpoints or comparing schema versions. [Project plan](PLAN.md) · [Qwen handoff](QWEN-PROMPT.md)
 
 ## Local checks
 

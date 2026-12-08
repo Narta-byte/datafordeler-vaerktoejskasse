@@ -1,8 +1,13 @@
 # Project instructions
 
-- Read [PLAN.md](PLAN.md) and [QWEN-PROMPT.md](QWEN-PROMPT.md) before changing the project.
-- Treat this repository as a fresh starting point. Use the official Datafordeler documentation and the project's generated schema catalog.
-- Ship one testable change at a time through the Superpowers workflow. Keep requirements, code, and test evidence together.
-- Use the GitHub Pages project path in production builds. Keep normal tests independent of credentials and the live Datafordeler service.
-- Keep any visitor API key out of share links, committed files, fixtures, and logs. A key can be sent only to the selected official Datafordeler endpoint on the visitor's explicit action.
-- Run `npm run check` and `npm test`. Record the behavior that was actually exercised and the remaining acceptance checks.
+## Project goal
+
+Build **datafordeler-værktøjskassen**, a public toolbox of focused utilities that make Denmark’s Datafordeler easier to use. Help people find the right service, understand its data and required inputs, and produce work they can run or share. The GraphQL hyperlink builder is the first tool. Keep the toolbox navigation and shared schema catalog suitable for later tools.
+
+## Working rules
+
+- Read [README.md](README.md) for the goal, [PLAN.md](PLAN.md) for the current milestone, and [QWEN-PROMPT.md](QWEN-PROMPT.md) for the agent workflow.
+- Start from one approved issue, use Superpowers to plan and verify the change, and keep the diff focused on that issue.
+- Ground service URLs, versions, and schema details in official Datafordeler documentation. Use public schema snapshots or small deterministic fixtures in tests.
+- Keep production builds working at the GitHub Pages project path. Keep visitor keys out of share links, committed files, fixtures, and logs. Send a key only to the selected official endpoint on the visitor’s explicit action.
+- Passing `npm run check` and the full `npm test` suite is a merge gate. Add or update tests to prove changed behavior, rerun checks on the final commit, and keep failures visible. Use a fresh review for substantive changes.

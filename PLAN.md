@@ -1,6 +1,10 @@
 # datafordeler-værktøjskassen
 
-## What the first release should do
+## Project goal
+
+Provide several focused tools that help people use Denmark’s Datafordeler. Prioritize recurring tasks that are awkward today, such as finding the correct endpoint and schema, understanding required inputs, and producing reusable requests. Give each tool its own entry in the toolbox and reuse the service catalog, documentation links, and verification where those are genuinely shared. Treat additional tools as candidates for the backlog once this first milestone is defined.
+
+## First milestone
 
 The toolbox is a static GitHub Pages site. Its first tool is an Altair-style GraphQL link builder. A visitor can browse a Datafordeler schema, add fields to a query, adjust its arguments and variables, and copy a GET link. A second link restores the builder state on another browser. Use Altair's schema-documentation and field insertion workflow as inspiration and give this toolbox its own visual design.
 
@@ -45,7 +49,7 @@ Use Superpowers for requirements review, planning, test-driven implementation, s
 |---|---|
 | Plan | The issue names one observable behavior, the files or area in scope, and how to verify it. Resolve decisions that change the product before opening a worktree. |
 | Implement | A behavioral change has a test that fails before the fix and passes after it. The diff stays within the approved issue. |
-| Verify | Type checking, unit tests, and Chromium tests pass for the exact proposed commit. An edited UI flow is exercised on the built Pages path. A changed link flow must prove that a share link restores state and omits the visitor's key. |
+| Verify | All type checks, unit tests, and Chromium tests pass on the final proposed commit. GitHub requires the **Typecheck and browser tests** check before merging to `main`. A changed UI flow is exercised at the built Pages path. A changed link flow must prove that a share link restores state and omits the visitor's key. |
 | Review | A fresh reviewer compares the issue, diff, and test evidence. Resolve blocking findings and rerun checks on the final commit. |
 | Release | The release consumes its own validated DAR and BBR snapshots. After deployment, the Pages URL returns HTTP 200 with the expected title and a loadable asset. The agent-access smoke test records what Qwen's own tools can retrieve. |
 
