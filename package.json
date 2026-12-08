@@ -1,0 +1,26 @@
+{
+  "name": "datafordeler-vaerktoejskassen",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "vite build",
+    "test": "npm run test:unit && npm run test:browser",
+    "test:unit": "vitest run tests/unit",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "graphql": "16.13.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.19.11",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vitest": "5.1.2"
+  }
+}

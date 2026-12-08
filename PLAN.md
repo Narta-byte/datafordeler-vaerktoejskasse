@@ -1,0 +1,40 @@
+# datafordeler-værktøjskassen
+
+## What the first release should do
+
+The toolbox is a static GitHub Pages site. Its first tool is an Altair-style GraphQL link builder. A visitor can browse a Datafordeler schema, add fields to a query, adjust its arguments and variables, and copy a GET link. A second link restores the builder state on another browser. Use Altair's schema-documentation and field insertion workflow as inspiration and give this toolbox its own visual design.
+
+| Area | Acceptance criteria |
+|---|---|
+| Schema explorer | Start with the generated DAR v3 and BBR v3 schemas. Search query roots, browse nested fields, and show each field's arguments, types, and available descriptions. Adding a field updates the GraphQL editor. |
+| Editor | Show editable GraphQL and JSON variables. Validate against the selected SDL and surface syntax or validation failures. Support a single query in the initial release. When it has a name, carry that name through to the URL. |
+| GET link | Use the official register and version endpoint. Encode `query`, `variables`, and `operationName` as applicable. Preserve Danish letters and reserved characters through a round trip. Make any service-specific filter requirements visible when the schema declares them. |
+| Share link | Restore the schema ID, query text, and variables after opening the link at the Pages project path. Keep the optional API key out of both copied links. Make the contents of the share link clear in the interface. |
+| Live opening | Let a visitor supply a key for an explicit action that opens the GET URL at the official endpoint. The key stays in the active page until that action. Exercise the normal editor and sharing flows with synthetic inputs in CI. |
+
+[Datafordeler GraphQL documentation](https://confluence.kds.dk/spaces/DML/pages/187105434/GraphQL%2Bp%C3%A5%2BDatafordeleren) · [Altair](https://github.com/altair-graphql/altair)
+
+## Architecture
+
+- Keep the toolbox around the Vite and TypeScript starter. Separate schema browsing and query editing from the functions that validate operations, encode GET URLs, and restore share links. Keep register-specific information in the catalog.
+- Load SDL through a relative URL under `import.meta.env.BASE_URL`. Deploy the GitHub Pages project at `/datafordeler-vaerktoejskassen/`.
+- The schema source manifest defines the public exports and their service versions. The reusable refresh workflow downloads and validates the sources. The resulting catalog records each download URL, documented version, endpoint, and SHA-256 digest.
+
+## Release workflow
+
+Use a maintainer-triggered release from `main` with a validated semantic version. The release workflow should call [the schema refresh workflow](.github/workflows/refresh-schemas.yml) as its first job and download its `datafordeler-schemas` artifact into `public/schemas` in the build job. Build and verify with those exact files. A schema download, version, or validation failure should stop the release.
+
+Deploy the verified static build to GitHub Pages. Publish a GitHub Release with the version tag, generated release notes, and the schema artifact or a snapshot of the site that includes it. Tie the published metadata to the source commit. Verify the deployed project URL and an asset before recording the release as complete. Keep schema refresh, checks, and publication in the same workflow run so the release consumes its own artifact.
+
+[GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) · [GitHub reusable workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+
+## Verification
+
+- The starter runs Vitest unit tests and a Playwright smoke test against the production build at the Pages project path.
+- Add unit tests for nested selections, schema validation, GET encoding, invalid JSON, and restoring a shared draft. Cover a key entered for live use and verify that neither copied link includes it.
+- Add browser tests that select a register, insert a nested field, generate a URL, and reopen a shared draft. Catch failed local asset requests and browser errors. Use the downloaded public schema snapshots or small test fixtures instead of issuing live queries in CI.
+- Before the first public release, verify one authenticated GET with an authorized key at the deployed site. Record the observed result with the key removed.
+
+## Development workflow
+
+Use Superpowers for requirements review, planning, test-driven implementation, systematic debugging, and verification. Start each approved piece of work from a clean branch or worktree. A fresh review pass should check the original requirement, the diff, and the tests before the work is merged. Prepare the GitHub issue backlog after the scope and release flow have been approved.
