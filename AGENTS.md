@@ -2,7 +2,7 @@
 
 ## Project goal
 
-Build **datafordeler-værktøjskassen**, a public toolbox of focused utilities that make Denmark’s Datafordeler easier to use. Help people find the right service, understand its data and required inputs, and produce work they can run or share. The GraphQL hyperlink builder is the first tool. Keep the toolbox navigation and shared schema catalog suitable for later tools.
+Build **datafordeler-værktøjskasse**, a public toolbox of focused utilities that make Denmark’s Datafordeler easier to use. Help people find the right service, understand its data and required inputs, and produce work they can run or share. The GraphQL hyperlink builder is the first tool. Keep the toolbox navigation and shared schema catalog suitable for later tools.
 
 ## Working rules
 

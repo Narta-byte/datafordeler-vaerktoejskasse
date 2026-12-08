@@ -1,4 +1,4 @@
-# datafordeler-værktøjskassen
+# datafordeler-værktøjskasse
 
 A public toolbox for people who work with Denmark’s Datafordeler services. It brings practical tasks into a browser, from finding the right endpoint or schema to building and sharing requests. Each utility has a specific job and uses official documentation as its source.
 

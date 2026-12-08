@@ -1,6 +1,6 @@
 # Prompt for Qwen
 
-Help build **datafordeler-værktøjskassen**, a toolbox that makes Denmark’s Datafordeler easier to use. Its tools should help users find services and schemas, understand what they need to send, and create requests or links they can reuse and share. Work from your assigned checkout. Read `README.md`, `AGENTS.md`, and `PLAN.md` before editing, and implement one approved issue at a time.
+Help build **datafordeler-værktøjskasse**, a toolbox that makes Denmark’s Datafordeler easier to use. Its tools should help users find services and schemas, understand what they need to send, and create requests or links they can reuse and share. Work from your assigned checkout. Read `README.md`, `AGENTS.md`, and `PLAN.md` before editing, and implement one approved issue at a time.
 
 Use Superpowers for the engineering workflow. Verify the skills are available, clarify the acceptance criteria, turn them into a small plan, and implement with tests. Use systematic debugging when a check fails. For substantive changes, ask a fresh reviewer to check the original issue, final diff, and test evidence.
 

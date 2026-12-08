@@ -1,4 +1,4 @@
-# datafordeler-værktøjskassen
+# datafordeler-værktøjskasse
 
 ## Project goal
 
@@ -21,7 +21,7 @@ The toolbox is a static GitHub Pages site. Its first tool is an Altair-style Gra
 ## Architecture
 
 - Keep the toolbox around the Vite and TypeScript starter. Separate schema browsing and query editing from the functions that validate operations, encode GET URLs, and restore share links. Keep register-specific information in the catalog.
-- Load SDL through a relative URL under `import.meta.env.BASE_URL`. Deploy the GitHub Pages project at `/datafordeler-vaerktoejskassen/`.
+- Load SDL through a relative URL under `import.meta.env.BASE_URL`. Deploy the GitHub Pages project at `/datafordeler-vaerktoejskasse/`.
 - The schema source manifest defines the public exports and their service versions. The reusable refresh workflow downloads and validates the sources. The resulting catalog records each download URL, documented version, endpoint, and SHA-256 digest.
 
 ## Release workflow
