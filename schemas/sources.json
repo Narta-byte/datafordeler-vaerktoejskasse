@@ -1,16 +1,22 @@
-[
-  {
-    "register": "DAR",
-    "title": "Danmarks Adresseregister",
-    "serviceVersion": "v3",
-    "documentationUrl": "https://datafordeler.dk/dataoversigt/danmarks-adresseregister-dar/dar-graphql-skema/",
-    "sourceUrl": "https://datafordeler.dk/GraphQLSchema/DAR.graphql"
-  },
-  {
-    "register": "BBR",
-    "title": "Bygnings- og Boligregistret",
-    "serviceVersion": "v3",
-    "documentationUrl": "https://datafordeler.dk/dataoversigt/bygnings-og-boligregistret-bbr/bbr-graphql-skema/",
-    "sourceUrl": "https://datafordeler.dk/GraphQLSchema/BBR.graphql"
+{
+  "catalogueUrl": "https://datafordeler.dk/api/dataoverview/get?id=1101",
+  "versionFeedUrl": "https://datafordeler.dk/api/graphqlversion/get",
+  "requiredRegisters": [
+    "BBR",
+    "CPRPrivateSector",
+    "CPRPublicSector",
+    "CVR",
+    "DAR",
+    "SVR"
+  ],
+  "variants": {
+    "CPRPrivateSector": {
+      "queryPrefix": "CPRCustom_PrivateSectorPerson",
+      "endpointPath": "/CPR/custom/PrivateSector"
+    },
+    "CPRPublicSector": {
+      "queryPrefix": "CPRCustom_PublicSectorPerson",
+      "endpointPath": "/CPR/custom/PublicSector"
+    }
   }
-]
+}
