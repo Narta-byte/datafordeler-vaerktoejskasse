@@ -31,7 +31,9 @@ Use the Pi coding agent with the official Superpowers package available. Install
 pi install --local git:github.com/obra/superpowers@v7.0.2
 ```
 
-Open the repo in a fresh Qwen session and send the contents of [QWEN-PROMPT.md](QWEN-PROMPT.md). For Pi Pocket, supply the relevant Superpowers skills through its supported skill mechanism. Its extension loader is separate from the Pi CLI package loader. [Superpowers for Pi](https://github.com/obra/superpowers/tree/v7.0.2#pi)
+Open the repo in a fresh Qwen session and send the contents of [QWEN-PROMPT.md](QWEN-PROMPT.md). The project roles are available as /toolbox-plan, /toolbox-build, and /toolbox-review. For visible changes, use /skill:toolbox-ui.
+
+Pi Desktop loads the pinned package once the project is trusted. Pi Pocket reads the same pinned Superpowers skills from its toolbox checkout through its own skill loader. In Pocket, begin with /skill:using-superpowers, or ask Qwen to load that skill before planning. [Superpowers for Pi](https://github.com/obra/superpowers/blob/v7.0.2/README.md#pi)
 
 ## Starter on GitHub Pages
 
