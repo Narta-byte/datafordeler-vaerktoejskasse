@@ -1,15 +1,40 @@
 <!doctype html>
 <html lang="da">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="data:,">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="Byg en GraphQL-forespørgsel til Datafordelerens registre, og del den som et link, der aldrig bærer en nøgle."
+    />
     <title>datafordeler-værktøjskasse</title>
   </head>
   <body>
-    <main id="app">
-      <h1>datafordeler-værktøjskasse</h1>
+    <a class="skip-link" href="#main">Spring til indhold</a>
+    <header class="masthead">
+      <p class="masthead__eyebrow">Datafordeler</p>
+      <h1 class="masthead__title"><a href="./">datafordeler-værktøjskasse</a></h1>
+      <p class="masthead__tagline">
+        Værktøjer, der gør Datafordelerens data nemmere at bruge. Første værktøj: en
+        builder, der laver et GraphQL-link, du kan køre eller dele.
+      </p>
+    </header>
+    <main id="main" class="page">
+      <div id="app"></div>
+      <noscript>
+        <p class="callout callout--warn">
+          Builderen kræver JavaScript. Slå det til, eller læs Datafordelerens
+          GraphQL-dokumentation.
+        </p>
+      </noscript>
     </main>
+    <footer class="colophon">
+      <p>
+        Registerne, versionerne og endepunkterne kommer fra Datafordeler. Din
+        API-nøgle bliver aldrig en del af et link, en fil i projektet eller en log.
+      </p>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

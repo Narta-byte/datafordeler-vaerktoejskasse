@@ -79,6 +79,7 @@ describe('roots', () => {
     const root = roots(await loadSchema(entry, options)).find(item => item.name === 'DAR_Adressepunkt');
     expect(root?.shape).toBe('connection');
     expect(root?.nodeTypeName).toBe('DAR_Adressepunkt');
+    expect(root?.rootTypeName).toBe('DAR_AdressepunktConnection');
     expect(root?.arguments.map(item => item.name)).toEqual([
       'first',
       'after',
@@ -87,7 +88,9 @@ describe('roots', () => {
       'where',
     ]);
     expect(root?.arguments.find(item => item.name === 'where')?.kind).toBe('input');
+    expect(root?.arguments.find(item => item.name === 'where')?.typeName).toBe('DAR_AdressepunktFilterInput');
     expect(root?.arguments.find(item => item.name === 'first')?.kind).toBe('scalar');
+    expect(root?.arguments.find(item => item.name === 'first')?.typeName).toBe('Int');
   });
 
   test('does not promise registreringstid for a root that has none', async () => {
@@ -101,6 +104,7 @@ describe('roots', () => {
     const root = roots(await loadSchema(entry, options)).find(item => item.name === 'CPRCustom_PrivateSectorPerson');
     expect(root?.shape).toBe('list');
     expect(root?.nodeTypeName).toBe('CPRCustom_PrivateSectorPerson');
+    expect(root?.rootTypeName).toBe('CPRCustom_PrivateSectorPerson');
     expect(root?.arguments.map(item => item.name)).toEqual(['input']);
   });
 

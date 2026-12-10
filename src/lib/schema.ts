@@ -38,6 +38,8 @@ export type RootShape = 'connection' | 'list' | 'object' | 'scalar';
 export interface ArgumentInfo {
   name: string;
   typeText: string;
+  /** The named type of the argument, so a filter argument can be looked up. */
+  typeName: string | null;
   isRequired: boolean;
   /** `input` marks a `where` or `input` filter object, which the visitor edits as JSON. */
   kind: 'scalar' | 'enum' | 'input' | 'list';
@@ -57,6 +59,8 @@ export interface RootInfo {
   description?: string;
   arguments: ArgumentInfo[];
   returnType: string;
+  /** The named type the root field returns, which is the top level of the field tree. */
+  rootTypeName: string | null;
   shape: RootShape;
   /** The type whose fields the visitor selects, for example `DAR_Adressepunkt`. */
   nodeTypeName: string;
@@ -179,6 +183,7 @@ function describeArgument(argument: GraphQLArgument): ArgumentInfo {
   const info: ArgumentInfo = {
     name: argument.name,
     typeText: argument.type.toString(),
+    typeName: type?.name ?? null,
     isRequired: argument.type.toString().endsWith('!'),
     kind,
   };
@@ -211,6 +216,7 @@ function describeRoot(field: GraphQLField<unknown, unknown>): RootInfo {
     name: field.name,
     arguments: field.args.map(describeArgument),
     returnType: field.type.toString(),
+    rootTypeName: type?.name ?? null,
     shape: 'object',
     nodeTypeName: type?.name ?? field.name,
   };
