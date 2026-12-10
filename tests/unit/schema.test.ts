@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 import { GraphQLError } from 'graphql';
-import { SchemaError, clearSchemaCache, loadSchema, roots, schemaUrl, searchFields } from '../../src/lib/schema';
+import { SchemaError, clearSchemaCache, inputFields, loadSchema, roots, schemaUrl, searchFields } from '../../src/lib/schema';
 import { OTHER_SDL_PATH, SDL_PATH, SMALL_CATALOGUE, fakeFetch, fixtureFiles } from './helpers';
 
 const base = '/datafordeler-vaerktoejskasse/';
@@ -126,6 +126,24 @@ describe('roots', () => {
     const schema = await loadSchema(entry, options);
     expect(schema.getSubscriptionType()).toBeDefined();
     expect(roots(schema).map(root => root.name)).not.toContain('DAR_AdressepunktAdded');
+  });
+});
+
+describe('inputFields', () => {
+  test('reads the bounds a @filterBounds directive declares', async () => {
+    const { options } = loader();
+    const schema = await loadSchema(entry, options);
+    const fields = inputFields(schema, 'PrivateSectorPersonInput');
+    expect(fields.find(field => field.name === 'pnrIn')?.bounds).toEqual({ maxListSize: 100 });
+    expect(fields.find(field => field.name === 'alder')?.bounds).toEqual({ minValue: 0, maxValue: 120 });
+    expect(fields.find(field => field.name === 'pnr')?.bounds).toBeUndefined();
+  });
+
+  test('returns nothing for a type that is not an input', async () => {
+    const { options } = loader();
+    const schema = await loadSchema(entry, options);
+    expect(inputFields(schema, 'DAR_Adressepunkt')).toEqual([]);
+    expect(inputFields(schema, null)).toEqual([]);
   });
 });
 

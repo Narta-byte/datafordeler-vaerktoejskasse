@@ -21,6 +21,7 @@ import {
   type GraphQLField,
   type GraphQLNamedType,
   type GraphQLSchema,
+  type InputValueDefinitionNode,
 } from 'graphql';
 import type { CatalogueEntry, LoadOptions } from './catalog';
 
@@ -70,6 +71,23 @@ export interface FieldDescriptor {
   /** The SDL marks the field with `@requiredField`. The builder shows it as a hint. */
   requiredField: boolean;
   description?: string;
+}
+
+export interface FilterBounds {
+  maxListSize?: number;
+  minValue?: number;
+  maxValue?: number;
+  minStringLength?: number;
+  maxStringLength?: number;
+}
+
+export interface InputFieldInfo {
+  name: string;
+  typeText: string;
+  isRequired: boolean;
+  /** The named type of the field, so a filter object can be walked one level at a time. */
+  typeTypeName: string | null;
+  bounds?: FilterBounds;
 }
 
 export interface FieldHit {
@@ -246,6 +264,53 @@ export function fieldsOf(schema: GraphQLSchema, typeName: string | null | undefi
   const type = typeName ? schema.getType(typeName) : null;
   if (!type || !isObjectType(type)) return [];
   return Object.values(type.getFields()).map(describeField);
+}
+
+/** The fields of an input type, with the bounds their `@filterBounds` directive declares. */
+export function inputFields(schema: GraphQLSchema, typeName: string | null | undefined): InputFieldInfo[] {
+  const type = typeName ? schema.getType(typeName) : null;
+  if (!type || !isInputObjectType(type)) return [];
+  return Object.values(type.getFields()).map(field => {
+    const info: InputFieldInfo = {
+      name: field.name,
+      typeText: field.type.toString(),
+      isRequired: field.type.toString().endsWith('!'),
+      typeTypeName: namedType(field.type)?.name ?? null,
+    };
+    const bounds = filterBoundsOf(field.astNode);
+    if (bounds) info.bounds = bounds;
+    return info;
+  });
+}
+
+function filterBoundsOf(
+  node: InputValueDefinitionNode | null | undefined,
+): FilterBounds | undefined {
+  const directive = node?.directives?.find(item => item.name.value === 'filterBounds');
+  if (!directive) return undefined;
+  const bounds: FilterBounds = {};
+  for (const argument of directive.arguments ?? []) {
+    if (argument.value.kind !== 'IntValue') continue;
+    const value = Number(argument.value.value);
+    switch (argument.name.value) {
+      case 'MaxListSize':
+        bounds.maxListSize = value;
+        break;
+      case 'MinValue':
+        bounds.minValue = value;
+        break;
+      case 'MaxValue':
+        bounds.maxValue = value;
+        break;
+      case 'MinStringLength':
+        bounds.minStringLength = value;
+        break;
+      case 'MaxStringLength':
+        bounds.maxStringLength = value;
+        break;
+    }
+  }
+  return Object.keys(bounds).length > 0 ? bounds : undefined;
 }
 
 /**

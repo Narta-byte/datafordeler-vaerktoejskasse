@@ -14,7 +14,7 @@ schema {
 }
 
 directive @filterRequirement(requiresOneOfFields: [String!]! requiresOneOfArguments: [String!]!) on FIELD_DEFINITION
-directive @filterBounds(MaxListSize: Int) on INPUT_FIELD_DEFINITION
+directive @filterBounds(MinValue: Int MaxValue: Int MinStringLength: Int MaxStringLength: Int MaxListSize: Int) on INPUT_FIELD_DEFINITION
 directive @requiredField on FIELD_DEFINITION
 
 type Query {
@@ -65,7 +65,7 @@ type CVR_Virksomhed {
 
 type CPRCustom_PrivateSectorPerson {
   status: String
-  personnavn: CPRCustom_PrivateSectorPersonnavn
+  personnavn: CPRCustom_PrivateSectorPersonnavn @requiredField
 }
 
 type CPRCustom_PrivateSectorPersonnavn {
@@ -95,6 +95,7 @@ input CVR_VirksomhedFilterInput {
 input PrivateSectorPersonInput {
   pnr: String
   pnrIn: [String!] @filterBounds(MaxListSize: 100)
+  alder: Int @filterBounds(MinValue: 0 MaxValue: 120)
   navn: String
 }
 
