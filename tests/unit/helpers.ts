@@ -30,7 +30,7 @@ type Query {
     after: String
     virkningstid: DafDateTime
     where: CVR_VirksomhedFilterInput
-  ): CVR_VirksomhedConnection
+  ): CVR_VirksomhedConnection @filterRequirement(requiresOneOfFields: ["cvrNummer"] requiresOneOfArguments: ["virkningstid"])
   CPRCustom_PrivateSectorPerson(input: PrivateSectorPersonInput): [CPRCustom_PrivateSectorPerson!]!
   DAF_RegisterImportStatus: DAF_RegisterImportStatus
 }
