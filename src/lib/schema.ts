@@ -66,6 +66,8 @@ export interface RootInfo {
 export interface FieldDescriptor {
   name: string;
   typeText: string;
+  /** The named type the field returns, which is what the field tree expands. */
+  typeName: string | null;
   kind: 'scalar' | 'enum' | 'object';
   hasChildren: boolean;
   /** The SDL marks the field with `@requiredField`. The builder shows it as a hint. */
@@ -249,6 +251,7 @@ function describeField(field: GraphQLField<unknown, unknown>): FieldDescriptor {
   const descriptor: FieldDescriptor = {
     name: field.name,
     typeText: field.type.toString(),
+    typeName: type?.name ?? null,
     kind,
     hasChildren,
     requiredField: Boolean(

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 import { GraphQLError } from 'graphql';
-import { SchemaError, clearSchemaCache, inputFields, loadSchema, roots, schemaUrl, searchFields } from '../../src/lib/schema';
+import { SchemaError, clearSchemaCache, fieldsOf, inputFields, loadSchema, roots, schemaUrl, searchFields } from '../../src/lib/schema';
 import { OTHER_SDL_PATH, SDL_PATH, SMALL_CATALOGUE, fakeFetch, fixtureFiles } from './helpers';
 
 const base = '/datafordeler-vaerktoejskasse/';
@@ -126,6 +126,39 @@ describe('roots', () => {
     const schema = await loadSchema(entry, options);
     expect(schema.getSubscriptionType()).toBeDefined();
     expect(roots(schema).map(root => root.name)).not.toContain('DAR_AdressepunktAdded');
+  });
+});
+
+describe('fieldsOf', () => {
+  test('names the type each field returns and whether it has children', async () => {
+    const { options } = loader();
+    const schema = await loadSchema(entry, options);
+    const fields = fieldsOf(schema, 'DAR_Adressepunkt');
+    expect(fields.find(field => field.name === 'kommunekode')).toMatchObject({
+      typeName: 'String',
+      kind: 'scalar',
+      hasChildren: false,
+    });
+    expect(fields.find(field => field.name === 'adresse')).toMatchObject({
+      typeName: 'DAR_Adresse',
+      kind: 'object',
+      hasChildren: true,
+    });
+  });
+
+  test('returns nothing for a type that is not an object', async () => {
+    const { options } = loader();
+    const schema = await loadSchema(entry, options);
+    expect(fieldsOf(schema, 'String')).toEqual([]);
+    expect(fieldsOf(schema, null)).toEqual([]);
+  });
+
+  test('marks a field the SDL flags with @requiredField', async () => {
+    const { options } = loader();
+    const schema = await loadSchema(entry, options);
+    const fields = fieldsOf(schema, 'CPRCustom_PrivateSectorPerson');
+    expect(fields.find(field => field.name === 'personnavn')?.requiredField).toBe(true);
+    expect(fields.find(field => field.name === 'status')?.requiredField).toBe(false);
   });
 });
 
