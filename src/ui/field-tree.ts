@@ -27,6 +27,7 @@ function leafRow(options: {
   const { field, path, selection, onToggle, showPath } = options;
   const input = el('input', {
     attrs: {
+      id: `field-${path.join('-')}`,
       type: 'checkbox',
       checked: isSelected(selection, path),
       'aria-label': `${showPath ?? path.join(' › ')} (${field.typeText})`,
@@ -63,8 +64,10 @@ function branch(options: {
   const toggle = el('button', {
     class: 'tree__toggle',
     attrs: {
+      id: `toggle-${key}`,
       type: 'button',
-      'aria-expanded': open,
+      // `el()` drops boolean attributes, so serialize the state as a string.
+      'aria-expanded': String(open),
       'aria-controls': `sub-${key}`,
     },
     on: {

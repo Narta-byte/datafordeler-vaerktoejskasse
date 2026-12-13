@@ -68,10 +68,21 @@ interface FocusMark {
   end: number | null;
 }
 
+/**
+ * Remember the focused element by its id. Textareas and inputs keep a selection
+ * range; buttons and checkboxes do not, but their id still survives the rerender.
+ */
 function markOf(node: Element | null): FocusMark | null {
-  if (!(node instanceof HTMLInputElement) && !(node instanceof HTMLTextAreaElement)) return null;
-  if (!node.id) return null;
-  return { id: node.id, start: node.selectionStart, end: node.selectionEnd };
+  if (!node || !node.id) return null;
+  const start =
+    node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement
+      ? node.selectionStart
+      : null;
+  const end =
+    node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement
+      ? node.selectionEnd
+      : null;
+  return { id: node.id, start, end };
 }
 
 /** Run a re-render and put the caret and the focus back where they were. */
@@ -80,11 +91,11 @@ export function preserveFocus<T>(run: () => T): T {
   const result = run();
   if (!mark) return result;
   const node = document.getElementById(mark.id);
-  if (!(node instanceof HTMLInputElement) && !(node instanceof HTMLTextAreaElement)) return result;
+  if (!node) return result;
   node.focus({ preventScroll: true });
   if (mark.start !== null && mark.end !== null) {
     try {
-      node.setSelectionRange(mark.start, mark.end);
+      (node as HTMLInputElement | HTMLTextAreaElement).setSelectionRange(mark.start, mark.end);
     } catch {
       // Some input types refuse a selection range. The focus is what matters.
     }
