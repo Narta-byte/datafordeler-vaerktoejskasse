@@ -617,12 +617,20 @@ function builderView(): Node {
         onVariables: setVariablesText,
       }),
     );
+    // A root with no selected fields is not a query the service can run, so the
+    // copy buttons wait for the first field. A hand-edited query is not blocked
+    // here: the editor reports what is wrong with it.
+    const blocked =
+      state.override === null && state.builder.selection.length === 0
+        ? 'Vælg mindst ét felt, før du kopierer linket.'
+        : undefined;
     children.push(
       linksPanel({
         entry,
         access: accessFor(entry.register) ?? null,
         getUrl: getUrl(),
         shareUrl: shareUrl(),
+        blocked,
         parts: shareParts({
           register: entry.register,
           query: queryText(),

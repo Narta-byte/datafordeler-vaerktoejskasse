@@ -42,7 +42,7 @@ function typeHint(argument: ArgumentInfo): string {
 }
 
 function nameHint(argument: ArgumentInfo): string | null {
-  if (argument.name === 'first') return 'Antal resultater at hente.';
+  if (argument.name === 'first') return 'Antal resultater at hente. Mellem 0 og 1000.';
   if (argument.name === 'after') return 'Cursor fra pageInfo.endCursor.';
   return null;
 }

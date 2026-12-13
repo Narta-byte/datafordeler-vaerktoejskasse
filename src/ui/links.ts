@@ -17,9 +17,11 @@ function copyRow(options: {
   value: string;
   copied: boolean;
   buttonLabel: string;
+  /** Set when the query cannot be copied yet. Shown in place of the button. */
+  blocked?: string;
   onCopy: () => void;
 }): Child {
-  const { id, label, value, copied, buttonLabel, onCopy } = options;
+  const { id, label, value, copied, buttonLabel, blocked, onCopy } = options;
   return el('div', { class: 'field' }, [
     el('label', { class: 'field__label', attrs: { for: id }, text: label }),
     el('div', { class: 'link-row' }, [
@@ -27,11 +29,13 @@ function copyRow(options: {
         attrs: { id, type: 'text', value, readonly: true, spellcheck: 'false' },
         on: { focus: event => (event.target as HTMLInputElement).select() },
       }),
-      el('button', {
-        class: copied ? 'button button--copied' : 'button',
-        attrs: { id: `${id}-copy`, type: 'button' },
-        on: { click: onCopy },
-      }, [el('span', { text: copied ? 'Kopieret' : buttonLabel })]),
+      blocked
+        ? el('span', { class: 'field__hint', attrs: { role: 'status' }, text: blocked })
+        : el('button', {
+            class: copied ? 'button button--copied' : 'button',
+            attrs: { id: `${id}-copy`, type: 'button' },
+            on: { click: onCopy },
+          }, [el('span', { text: copied ? 'Kopieret' : buttonLabel })]),
     ]),
   ]);
 }
@@ -62,11 +66,13 @@ export function linksPanel(options: {
   copied: 'get' | 'share' | null;
   apiKey: string;
   liveError: string | null;
+  /** Shown instead of the copy buttons while the query is not copyable. */
+  blocked?: string;
   onCopy: (which: 'get' | 'share') => void;
   onKey: (value: string) => void;
   onLiveOpen: () => void;
 }): HTMLElement {
-  const { entry, access, getUrl, shareUrl, parts, copied, apiKey, liveError } = options;
+  const { entry, access, getUrl, shareUrl, parts, copied, apiKey, liveError, blocked } = options;
 
   const children: Child[] = [
     el('div', { class: 'panel-title' }, [el('h3', { id: 'links-heading', text: 'Links' })]),
@@ -76,6 +82,7 @@ export function linksPanel(options: {
       value: getUrl,
       copied: copied === 'get',
       buttonLabel: 'Kopier GET-link',
+      blocked,
       onCopy: () => options.onCopy('get'),
     }),
     copyRow({
@@ -84,6 +91,7 @@ export function linksPanel(options: {
       value: shareUrl,
       copied: copied === 'share',
       buttonLabel: 'Kopier delingslink',
+      blocked,
       onCopy: () => options.onCopy('share'),
     }),
     el('details', {}, [

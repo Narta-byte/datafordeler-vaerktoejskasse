@@ -161,6 +161,8 @@ test('a share link restores the register, the query and the variables', async ({
 test('a copied link never carries the API key', async ({ page, context }) => {
   await open(page);
   await pick(page, 'dar-v3');
+  await page.locator('.tree__toggle', { hasText: 'nodes' }).first().click();
+  await page.getByRole('checkbox', { name: /id_lokalId/ }).first().check();
   await context.grantPermissions(['clipboard-read', 'clipboard-write'], {
     origin: new URL(page.url()).origin,
   });
@@ -215,6 +217,7 @@ test('a broken query is reported and the page stays clean', async ({ page }) => 
 });
 
 test('the builder fits a phone and a desktop width without scrolling sideways', async ({ page }) => {
+  const problems = watch(page);
   await open(page);
   await pick(page, 'dar-v3');
   for (const width of [390, 1440]) {
@@ -226,6 +229,42 @@ test('the builder fits a phone and a desktop width without scrolling sideways', 
     await expect(page.locator('#query-text')).toBeVisible();
     await expect(page.locator('#get-url')).toBeVisible();
   }
+  expect(problems).toEqual([]);
+});
+
+test('a register that rejects an API key hides the key field and says why', async ({ page }) => {
+  const problems = watch(page);
+  await open(page);
+  await pick(page, 'svr-v2');
+
+  // SVR and EJF state that an API key does not work, so the field is not offered.
+  const links = page.locator('section[aria-labelledby="links-heading"]');
+  await expect(page.locator('#api-key')).toHaveCount(0);
+  await expect(page.locator('#live-open')).toHaveCount(0);
+  await expect(links.locator('.callout__title')).toHaveText('Kræver anmodning og IP');
+  await expect(links.getByRole('link', { name: 'Anmod om adgang' })).toBeVisible();
+
+  // A register that does accept a key keeps the field.
+  await page.selectOption('#register-select', 'dar-v3');
+  await page.waitForSelector('#api-key', { timeout: 30_000 });
+  await expect(page.locator('#api-key')).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test('the copy buttons wait for the first selected field', async ({ page }) => {
+  await open(page);
+  await pick(page, 'dar-v3');
+
+  // No fields yet: no link to copy, and the builder says what to do.
+  await expect(page.locator('#get-url-copy')).toHaveCount(0);
+  await expect(page.locator('#share-url-copy')).toHaveCount(0);
+  await expect(
+    page.locator('.field__hint', { hasText: 'Vælg mindst ét felt' }).first(),
+  ).toBeVisible();
+
+  await page.locator('.tree__toggle', { hasText: 'nodes' }).first().click();
+  await page.getByRole('checkbox', { name: /id_lokalId/ }).first().check();
+  await expect(page.locator('#get-url-copy')).toBeVisible();
 });
 
 test('the tree can be driven from the keyboard with a visible focus ring', async ({ page }) => {

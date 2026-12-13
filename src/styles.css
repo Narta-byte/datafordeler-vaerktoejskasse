@@ -363,6 +363,8 @@ input[readonly] {
 .callout__title {
   font-weight: 700;
   margin: 0 0 0.2rem;
+  /* The title and the body are siblings in one paragraph: keep them apart. */
+  display: block;
 }
 
 /* Lists */
