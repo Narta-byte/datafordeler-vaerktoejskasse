@@ -72,11 +72,11 @@ Pi Desktop loads the pinned package once the project is trusted. Pi Pocket reads
 
 ## Continuous integration and GitHub Pages
 
-In the repo's Pages settings, choose GitHub Actions as the publishing source. Run **Checks and Pages** on `main` to deploy the site. The same workflow verifies pull requests and pushes to `main`.
+Pull requests run checks only. When a PR merges into protected `main`, **Checks and Pages** verifies the merged commit and automatically publishes the [toolbox](https://narta-byte.github.io/datafordeler-vaerktoejskasse/) after the checks and build succeed. If a check fails, the current site stays live. To retry a deployment, run **Checks and Pages** manually on `main`.
 
 [Checks and Pages](.github/workflows/checks-and-pages.yml) calls [Refresh Datafordeler schemas](.github/workflows/refresh-schemas.yml) first, downloads the `datafordeler-schemas` artifact into `public/schemas/`, prints the catalogue it received, and then runs the type check and the full test suite with `REQUIRE_SCHEMA_SNAPSHOTS=1`. A schema download, a version mismatch, or a missing snapshot stops the run, so a green suite always means the snapshots were checked. A schema or SDL validation failure in Datafordeler's own catalogue also stops the run.
 
-The versioned release workflow in [the plan](PLAN.md#release-workflow) is the application's publication path.
+Publishing to Pages does not create a tag or a [versioned release](PLAN.md#release-workflow).
 
 ## Not supported in this release
 
