@@ -10,13 +10,20 @@ The toolbox is a static GitHub Pages site. Its first tool is an Altair-style Gra
 
 | Area | Acceptance criteria |
 |---|---|
-| Schema explorer | Start with the generated DAR v3 and BBR v3 schemas. Search query roots, browse nested fields, and show each field's arguments, types, and available descriptions. Adding a field updates the GraphQL editor. |
-| Editor | Show editable GraphQL and JSON variables. Validate against the selected SDL and surface syntax or validation failures. Support a single query in the initial release. When it has a name, carry that name through to the URL. |
-| GET link | Use the official register and version endpoint. Encode `query`, `variables`, and `operationName` as applicable. Preserve Danish letters and reserved characters through a round trip. Make any service-specific filter requirements visible when the schema declares them. |
-| Share link | Restore the schema ID, query text, and variables after opening the link at the Pages project path. Keep the optional API key out of both copied links. Make the contents of the share link clear in the interface. |
-| Live opening | Let a visitor supply a key for an explicit action that opens the GET URL at the official endpoint. The key stays in the active page until that action. Exercise the normal editor and sharing flows with synthetic inputs in CI. |
+| Tool entry | The toolbox home lists the GraphQL link builder as its first tool and leaves room for later tools. |
+| Register picker | Every register in `public/schemas/index.json` is listed with its service version, its endpoint, and an access badge that separates registers open with an API key from those that need a request. |
+| Query builder | A visitor can pick a root, search and tick fields, and set `first`, `after`, `registreringstid`, `virkningstid` and the `where` or `input` argument. Roots that return a plain list and roots with no arguments render correctly. Subscriptions are not offered. |
+| Validation | The editor reports syntax and schema errors with a line number, and reports a `@filterRequirement` or `@filterBounds` violation as a warning that names the rule. `@requiredField` stays a hint. |
+| GET link | Copying produces the official endpoint URL with the query, variables and operation name encoded, and preserves Danish letters and reserved characters through a round trip. |
+| Share link | A share link restores the register, query and variables at the Pages project path. Neither copied link contains a key. The interface shows what the link contains. |
+| Live open | A key entered for an explicit action is sent only to the selected official endpoint, stays in the page until that action, and is hidden with a reason for the registers that reject API keys. |
+| Coverage | An offline test parses every catalogue entry, validates a minimal query for every root, and checks the endpoint version and the absence of credentials. Browser tests cover five register shapes. |
 
 [Datafordeler GraphQL documentation](https://confluence.kds.dk/spaces/DML/pages/187105434/GraphQL%2Bp%C3%A5%2BDatafordeleren) · [Altair](https://github.com/altair-graphql/altair)
+
+### Supported services
+
+The 17 registers in the public catalogue, with their access level, are listed in the builder and tabulated in [README.md](README.md). `CVR/custom` (`CVRPersonBegraenset`), the standard CPR entity service, and Flexible and FlexibleCurrent are not supported: they have no public SDL snapshot. Verify the MAT, EBR, EJF and both CPR custom endpoints before each release, because the version feed does not cover all of them.
 
 ## Architecture
 
@@ -34,9 +41,10 @@ Deploy the verified static build to GitHub Pages. Publish a GitHub Release with 
 
 ## Verification
 
-- The starter runs Vitest unit tests and a Playwright smoke test against the production build at the Pages project path.
-- Add unit tests for nested selections, schema validation, GET encoding, invalid JSON, and restoring a shared draft. Cover a key entered for live use and verify that neither copied link includes it.
-- Add browser tests that select a register, insert a nested field, generate a URL, and reopen a shared draft. Catch failed local asset requests and browser errors. Use the downloaded public schema snapshots or small test fixtures instead of issuing live queries in CI.
+- The site runs Vitest unit tests and Playwright tests against the production build at the Pages project path.
+- Unit tests cover nested selections, schema validation, GET encoding, invalid JSON, and restoring a shared draft. A key entered for live use is covered, and neither copied link includes it.
+- An offline smoke test parses every catalogue entry, validates a minimal query for every root, checks that each `serviceVersion` matches the last path segment of its endpoint, and proves no committed file carries a credential. It skips with a message when the snapshots are absent, and `REQUIRE_SCHEMA_SNAPSHOTS=1` turns that skip into a failure so CI cannot pass without them.
+- Browser tests select a register, insert a nested field, generate a URL, and reopen a shared draft, across five register shapes: a connection with `where` and bitemporal arguments (DAR), a connection with no `registreringstid` (CVR), a single root taking `input` and returning a plain list (CPRPrivateSector), an argument-less shared root (EBR), and a 1.1 MB schema with 72 roots (GEODKV). They catch failed local asset requests and browser errors, and use the downloaded public snapshots instead of issuing live queries in CI.
 - During first-release verification, exercise one authenticated GET from the deployed site once an authorized test key is available. Record the result without the key.
 
 ## Development workflow

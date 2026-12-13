@@ -4,6 +4,35 @@ A public toolbox for people who work with Denmark’s Datafordeler services. It 
 
 **First milestone** builds an Altair-style GraphQL hyperlink builder. Later tools can cover other common tasks, such as finding service endpoints or comparing schema versions. [Project plan](PLAN.md) · [Qwen handoff](QWEN-PROMPT.md)
 
+## The GraphQL link builder
+
+The toolbox home leads to the builder at `#/bygger`. It covers every register in the public catalogue: pick a register, choose a query root, tick fields, set the paging and filter arguments, then copy a GET link or a share link.
+
+| Step | What it does |
+|---|---|
+| Register picker | Lists every catalogue register with its service version, the endpoint, and an access badge. |
+| Query roots | The `type Query` fields of the selected schema. Subscriptions are not offered, since a GET link cannot run one. |
+| Field tree | Searchable and lazy, so a 1.1 MB schema such as GEODKV stays responsive. Ticking a field updates the editor. |
+| Arguments | `first`, `after`, `registreringstid`, `virkningstid`, and the `where` or `input` filter as JSON variables. |
+| Editor | The query text and the variables, validated against the selected SDL, with syntax and schema errors at their line. |
+| Service rules | `@filterRequirement` and `@filterBounds` violations appear as warnings that name the rule. |
+| Links | The GET link for the official endpoint and a share link that restores the builder without credentials. |
+| Live open | An API key entered here is sent only to the selected endpoint, on your explicit action. |
+
+Danish letters and reserved characters survive a copy and a share round trip. `@requiredField` is shown as a hint, never as a blocker.
+
+## Access levels
+
+The catalogue does not record who may call a service, so the level is committed in [src/lib/access.ts](src/lib/access.ts), with the official page that states each value. A register missing from the table fails `tests/unit/access.test.ts`.
+
+| Level | Registers | A key is enough? |
+|---|---|---|
+| `apiKey` | BBR, CVR, DAGI, DAR, DHMHoejdekurver, DHMOprindelse, DS, EBR, FIKSPUNKT, GEODKV, HISTKORT, MAT, VUR | Yes: API key or OAuth. |
+| `request` | EJF, SVR, CPRPrivateSector | No. An application and an IP allowlist. The key field is hidden. |
+| `authority` | CPRPublicSector | No. Public authority only. The key field is hidden. |
+
+SVR and EJF state plainly that an API key does not work: [SVR](https://datafordeler.dk/dataoversigt/skatteforvaltningens-virksomhedsregister-svr/svr-fortrolig-graphql-skema/), [EJF](https://datafordeler.dk/dataoversigt/ejerfortegnelsen-ejf/ejerfortegnelsen-graphql-skema/).
+
 ## Local checks
 
 Use Node.js 22.18 or newer.
@@ -16,6 +45,12 @@ npm test
 ```
 
 `npm test` runs the Vitest unit suite and starts a short-lived production preview at the GitHub Pages project path for Chromium. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use an existing compatible Chromium binary. Run `npm run dev` for interactive development.
+
+Run `npm run schemas:refresh` first, or the schema checks skip and say why. To make a skipped run a failure, as CI does:
+
+```sh
+REQUIRE_SCHEMA_SNAPSHOTS=1 npm test
+```
 
 ## Public schemas
 
@@ -35,6 +70,18 @@ Open the repo in a fresh Qwen session and send the contents of [QWEN-PROMPT.md](
 
 Pi Desktop loads the pinned package once the project is trusted. Pi Pocket reads the same pinned Superpowers skills from its toolbox checkout through its own skill loader. In Pocket, begin with /skill:using-superpowers, or ask Qwen to load that skill before planning. [Superpowers for Pi](https://github.com/obra/superpowers/blob/v7.0.2/README.md#pi)
 
-## Starter on GitHub Pages
+## Continuous integration and GitHub Pages
 
-In the repo's Pages settings, choose GitHub Actions as the publishing source. Run **Starter checks and Pages** on `main` to deploy the initial shell. The same workflow verifies pull requests and pushes to `main`. The versioned release workflow in [the plan](PLAN.md#release-workflow) is the application's publication path.
+In the repo's Pages settings, choose GitHub Actions as the publishing source. Run **Checks and Pages** on `main` to deploy the site. The same workflow verifies pull requests and pushes to `main`.
+
+[Checks and Pages](.github/workflows/checks-and-pages.yml) calls [Refresh Datafordeler schemas](.github/workflows/refresh-schemas.yml) first, downloads the `datafordeler-schemas` artifact into `public/schemas/`, prints the catalogue it received, and then runs the type check and the full test suite with `REQUIRE_SCHEMA_SNAPSHOTS=1`. A schema download, a version mismatch, or a missing snapshot stops the run, so a green suite always means the snapshots were checked. A schema or SDL validation failure in Datafordeler's own catalogue also stops the run.
+
+The versioned release workflow in [the plan](PLAN.md#release-workflow) is the application's publication path.
+
+## Not supported in this release
+
+- `CVR/custom` (`CVRPersonBegraenset`): documented, but no public SDL snapshot exists.
+- The standard CPR entity service: not in the public catalogue.
+- Flexible and FlexibleCurrent: the schema endpoints require authentication.
+
+Verify the MAT, EBR, EJF and both CPR custom endpoints before each release: the version feed does not list all of them, so their version comes from the documentation page.
