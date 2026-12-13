@@ -6,6 +6,7 @@
  * into the builder state, and the variables pane feeds the filter value.
  */
 import type { Issue } from '../lib/validate';
+import { danishMessage } from './messages';
 import { el, type Child } from './dom';
 
 function issueList(options: { issues: Issue[]; kind: 'error' | 'warn'; label: string }): Child | null {
@@ -15,7 +16,7 @@ function issueList(options: { issues: Issue[]; kind: 'error' | 'warn'; label: st
   for (const issue of issues) {
     list.append(
       el('li', {}, [
-        el('span', { text: issue.message }),
+        el('span', { text: danishMessage(issue.message) }),
         issue.line
           ? el('span', { class: 'issues__where', text: `Linje ${issue.line}${issue.column ? `, kolonne ${issue.column}` : ''}` })
           : null,
