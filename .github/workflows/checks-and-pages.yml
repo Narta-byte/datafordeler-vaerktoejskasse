@@ -1,7 +1,8 @@
-name: Starter checks and Pages
+name: Checks and Pages
 
 on:
   pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -10,10 +11,15 @@ permissions:
   contents: read
 
 jobs:
+  refresh:
+    name: Refresh schemas
+    uses: ./.github/workflows/refresh-schemas.yml
+
   verify:
     name: Typecheck and browser tests
+    needs: refresh
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
@@ -22,16 +28,33 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - run: npm ci --no-audit
-      - run: npx playwright install --with-deps chromium
-      - run: npm run check
-      - run: npm test
-      - name: Build the starter for Pages
+      - name: Install dependencies
+        run: npm ci --no-audit
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Download the validated snapshots
+        uses: actions/download-artifact@v4
+        with:
+          name: datafordeler-schemas
+          path: public/schemas
+      - name: Report the catalogue
+        run: |
+          echo "Snapshot $(node -e "console.log(require('./public/schemas/index.json').downloadedAt)")"
+          node -e "const i=require('./public/schemas/index.json');console.log(i.schemas.map(s=>s.register+' '+s.serviceVersion+' '+s.endpoint).join('\n'))"
+      - name: Typecheck
+        env:
+          REQUIRE_SCHEMA_SNAPSHOTS: '1'
+        run: npm run check
+      - name: Unit and browser tests
+        env:
+          REQUIRE_SCHEMA_SNAPSHOTS: '1'
+        run: npm test
+      - name: Build for Pages
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         env:
           PAGES_BASE_PATH: /datafordeler-vaerktoejskasse/
         run: npm run build
-      - name: Upload the starter
+      - name: Upload the site
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
@@ -51,6 +74,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy starter to Pages
+      - name: Deploy to Pages
         id: deployment
         uses: actions/deploy-pages@v4
