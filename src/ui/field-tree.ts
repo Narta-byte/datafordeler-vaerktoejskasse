@@ -9,6 +9,7 @@
 import type { GraphQLSchema } from 'graphql';
 import { fieldsOf, searchFields, type FieldDescriptor, type RootInfo } from '../lib/schema';
 import { findField, type SelectedField } from '../lib/query';
+import { danishDescription } from './description';
 import { el, type Child } from './dom';
 
 const SEARCH_LIMIT = 200;
@@ -197,7 +198,9 @@ export function fieldPanel(options: {
     el('div', { class: 'field' }, [
       el('label', { class: 'field__label', attrs: { for: 'root-select' }, text: 'Root' }),
       select,
-      root.description ? el('span', { class: 'field__hint', text: root.description }) : null,
+      root.description
+        ? el('span', { class: 'field__hint', text: danishDescription(root.description) })
+        : null,
     ]),
     el('div', { class: 'field' }, [
       el('label', { class: 'field__label', attrs: { for: 'field-search' }, text: 'Søg i felterne' }),

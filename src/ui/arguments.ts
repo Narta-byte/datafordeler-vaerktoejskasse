@@ -8,6 +8,7 @@
  */
 import type { GraphQLSchema } from 'graphql';
 import { inputFields, type ArgumentInfo, type FilterBounds, type RootInfo } from '../lib/schema';
+import { danishDescription } from './description';
 import { el, type Child } from './dom';
 
 function boundsText(bounds: FilterBounds | undefined): string | null {
@@ -53,7 +54,8 @@ function scalarField(options: {
   onArgument: (name: string, value: string) => void;
 }): Child {
   const { argument, value, onArgument } = options;
-  const hint = [nameHint(argument), argument.description, typeHint(argument)].filter(Boolean).join(' ');
+  const description = argument.description === undefined ? null : danishDescription(argument.description);
+  const hint = [nameHint(argument), description, typeHint(argument)].filter(Boolean).join(' ');
   return el('div', { class: 'field' }, [
     el('label', {
       class: 'field__label',
