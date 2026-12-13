@@ -99,7 +99,7 @@ export function editorPanel(options: {
     issueList({ issues, kind: 'error', label: 'Problemer i forespørgslen' }),
     warnings.length > 0
       ? el('p', { class: 'callout callout--warn', attrs: { role: 'status' } }, [
-          el('span', { class: 'callout__title', text: `${warnings.length} advarsel${warnings.length === 1 ? 'er' : ''} fra Datafordelerens regler` }),
+          el('span', { class: 'callout__title', text: `${warnings.length} advarsel${warnings.length === 1 ? '' : 'er'} fra Datafordelerens regler` }),
         ])
       : null,
     issueList({ issues: warnings, kind: 'warn', label: 'Advarsler fra Datafordelerens regler' }),

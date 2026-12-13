@@ -469,10 +469,18 @@ input[readonly] {
 
 .tree__check {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.45rem;
   min-height: 34px;
   cursor: pointer;
+  min-width: 0;
+}
+
+/* The name and its type wrap as one unit, so the type stays visible. */
+.tree__name {
+  display: inline;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .tree__check input {
@@ -485,6 +493,7 @@ input[readonly] {
 .tree__type {
   color: var(--muted);
   font-size: 0.82rem;
+  margin-left: 0.4rem;
 }
 
 .tree__flag {

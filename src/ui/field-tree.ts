@@ -40,8 +40,10 @@ function leafRow(options: {
     el('div', { class: 'tree__row' }, [
       el('label', { class: 'tree__check' }, [
         input,
-        el('span', { text: field.name }),
-        el('span', { class: 'tree__type', text: field.typeText }),
+        el('span', { class: 'tree__name' }, [
+          el('span', { text: field.name }),
+          el('span', { class: 'tree__type', text: field.typeText }),
+        ]),
       ]),
       field.requiredField ? el('span', { class: 'tree__flag', text: 'påkrævet' }) : null,
     ]),
